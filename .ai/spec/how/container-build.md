@@ -159,7 +159,7 @@ application snapshot. See `byok/README.md` for local execution, registration, an
 pyproject.toml
 ├── [project.dependencies]           Core deps (llama-index, faiss, etc.)
 ├── [project.optional-dependencies]
-│     cpu = [torch @ https://...rhoai/3.5/cpu-ubi9/...]   RHOAI CPU PyTorch wheel
+│     cpu = [torch @ https://...rhoai/3.6/cpu-ubi9/...]   RHOAI CPU PyTorch wheel
 └── [tool.pdm.dev-dependencies]
       dev = [black, mypy, ruff, types-requests]
 
