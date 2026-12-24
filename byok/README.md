@@ -53,6 +53,7 @@ There are two mandatory parameters:
 
 The OUT_IMAGE_TAG environment variable can be used to override the tag of the generated image. It defaults to "byok-image".
 The VECTOR_DB_INDEX environment variable can be used to override the database index. It defaults to "vector_db_index".
+The UBI_BASE_IMAGE environment variable can be used to override the base image of the generated output image. It defaults to `registry.access.redhat.com/ubi9/ubi:latest`.
 
 The BYOK tool will produce the resulting container image as a tar archive named `<dir_for_image_tar>/my-byok-image.tar`. Existing `<dir_for_image_tar>/my-byok-image.tar` will be overwritten.
 

@@ -99,7 +99,8 @@ class WorkflowNetworkTests(unittest.TestCase):
             for line in WORKFLOW.read_text().replace("\\\n", "").splitlines()
             if line.startswith("podman run ")
         ]
-        self.assertEqual(len(commands), 2)
+        # Two customer-output builds (override and default-path) plus the service.
+        self.assertEqual(len(commands), 3)
         for command in commands:
             with self.subTest(command=command):
                 self.assertIn("--network=host", command)

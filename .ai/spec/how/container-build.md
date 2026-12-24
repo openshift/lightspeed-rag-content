@@ -59,7 +59,8 @@ The `ubi-minimal` image is pinned by SHA256 digest. Digest updates are managed b
 ## BYOK Containerfile.tool
 
 ```
-FROM quay.io/aipcc/base-image-cpu-rhel9:3.5
+FROM quay.io/aipcc/base-images/cpu-el9.8:3.6.0-1797611097   (build-time TOOL_BASE_IMAGE)
+  ├── trim + flatten unused RHOAI content (proj-data, gcc-toolset, mesa)
   ├── dnf install buildah python3.12 python3.12-pip
   ├── PATH-selected python3.12 -m pip install split lockfiles from Cachi2 cache (hermetic) or `.[cpu]` (local)
   ├── Discover NLTK cache from runtime llama_index.core and symlink /root/nltk_data
@@ -78,6 +79,10 @@ FROM quay.io/aipcc/base-image-cpu-rhel9:3.5
         -v /markdown:/markdown:Z . \
      && buildah push $OUT_IMAGE_TAG docker-archive:/output/$OUT_IMAGE_TAG.tar
 ```
+
+The tool's RHOAI base (`TOOL_BASE_IMAGE`, build-time only) is independent of
+the customer output base (`UBI_BASE_IMAGE`, runtime-configurable, defaulting
+to `registry.access.redhat.com/ubi9/ubi:latest`).
 
 ## BYOK Containerfile.output
 

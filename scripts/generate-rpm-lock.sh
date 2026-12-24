@@ -19,13 +19,13 @@ else
 fi
 
 if [[ -f "$CONTAINERFILE_TOOL" ]]; then
-    EXTRACTED_BASE_IMAGE=$(grep "^ARG UBI_BASE_IMAGE=" "$CONTAINERFILE_TOOL" | head -1 | cut -d'=' -f2)
+    EXTRACTED_BASE_IMAGE=$(grep "^ARG TOOL_BASE_IMAGE=" "$CONTAINERFILE_TOOL" | head -1 | cut -d'=' -f2)
     if [[ -n "$EXTRACTED_BASE_IMAGE" ]]; then
         BASE_IMAGE="$EXTRACTED_BASE_IMAGE"
         echo "Using base image from $CONTAINERFILE_TOOL: $BASE_IMAGE"
     else
         BASE_IMAGE="$DEFAULT_BASE_IMAGE"
-        echo "UBI_BASE_IMAGE not found in $CONTAINERFILE_TOOL, using default: $BASE_IMAGE"
+        echo "TOOL_BASE_IMAGE not found in $CONTAINERFILE_TOOL, using default: $BASE_IMAGE"
     fi
 else
     BASE_IMAGE="$DEFAULT_BASE_IMAGE"
